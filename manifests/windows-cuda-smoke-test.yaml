@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: windows-cuda-smoke-test
+spec:
+  template:
+    spec:
+      containers:
+        - name: cuda-devicequery
+          image: "index.docker.io/tensorworks/example-cuda-devicequery:0.0.1"
+          resources:
+            limits:
+              directx.microsoft.com/display: 1
+      nodeSelector:
+        kubernetes.io/os: windows
+      restartPolicy: Never
+  backoffLimit: 0

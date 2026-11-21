@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: device-plugin-wddm
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: device-plugin-wddm
+  template:
+    metadata:
+      labels:
+        app: device-plugin-wddm
+    spec:
+      nodeSelector:
+        kubernetes.io/os: windows
+        kubernetes.io/arch: amd64
+        node.kubernetes.io/windows-build: "10.0.26100"
+      securityContext:
+        windowsOptions:
+          hostProcess: true
+          runAsUserName: "NT AUTHORITY\\SYSTEM"
+      hostNetwork: true
+      containers:
+        - name: device-plugin-wddm
+          # class:// fix fork (Server 2025 HCS DeviceInstanceID regression).
+          # See github.com/shuyingbanbo/Kubernetes-Windows-GPU-Device-Plugin.
+          image: "576436418915.dkr.ecr.us-east-1.amazonaws.com/wddm-device-plugin:0.0.1-classfix2"
+          imagePullPolicy: Always
+          env:
+            - name: WDDM_DEVICE_PLUGIN_MULTITENANCY
+              value: "4"

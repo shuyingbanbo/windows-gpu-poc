@@ -20,26 +20,8 @@ ARG GIT_RELEASE=2.56.1.windows.2
 ARG GIT_VERSION=2.56.1.2
 ARG GIT_SHA256=e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28
 
-SHELL ["powershell", "-NoProfile", "-Command", "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]
-
-# actions-runner at C:\home\runner — the scale set's pod command runs
-# `cmd.exe /c c:\home\runner\run.cmd`.
-RUN $url = "https://github.com/actions/runner/releases/download/v${env:RUNNER_VERSION}/actions-runner-win-x64-${env:RUNNER_VERSION}.zip"; `
-    Invoke-WebRequest -Uri $url -OutFile C:\runner.zip; `
-    $h = (Get-FileHash C:\runner.zip -Algorithm SHA256).Hash.ToLower(); `
-    if ($h -ne $env:RUNNER_SHA256.ToLower()) { throw "actions-runner zip sha256 mismatch: $h" }; `
-    Expand-Archive -Path C:\runner.zip -DestinationPath C:\home\runner -Force; `
-    Remove-Item C:\runner.zip -Force
-
-# actions/checkout needs git; servercore doesn't ship it. MinGit zip, pinned.
-# Separate layer from the runner so a runner bump doesn't re-download git.
-# hadolint ignore=DL3059
-RUN $url = "https://github.com/git-for-windows/git/releases/download/v${env:GIT_RELEASE}/MinGit-${env:GIT_VERSION}-64-bit.zip"; `
-    Invoke-WebRequest -Uri $url -OutFile C:\mingit.zip; `
-    $h = (Get-FileHash C:\mingit.zip -Algorithm SHA256).Hash.ToLower(); `
-    if ($h -ne $env:GIT_SHA256.ToLower()) { throw "mingit zip sha256 mismatch: $h" }; `
-    Expand-Archive -Path C:\mingit.zip -DestinationPath C:\git -Force; `
-    Remove-Item C:\mingit.zip -Force
+COPY install-runner.ps1 C:\install-runner.ps1
+RUN powershell -NoProfile -ExecutionPolicy Bypass -File C:\install-runner.ps1 && del C:\install-runner.ps1
 
 ENV PATH="C:\git\cmd;${PATH}"
 

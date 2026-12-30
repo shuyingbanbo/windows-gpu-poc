@@ -1,0 +1,23 @@
+name: Build Windows runner image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build runner image
+        run: docker build -t ghcr.io/shuyingbanbo/windows-runner:2.339.1 -f runner/Dockerfile runner
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Push runner image
+        run: docker push ghcr.io/shuyingbanbo/windows-runner:2.339.1

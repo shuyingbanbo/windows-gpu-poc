@@ -36,7 +36,7 @@ jobs:
           kubectl logs job/windows-cuda-smoke-test | tee /dev/stderr | grep -q "Result = PASS"
 
   windows-runner-smoke:
-    runs-on: d-mt-w-x86-4-16-t4
+    runs-on: d-mt-w-x86iavx512-3-14-t4
     steps:
       - name: Hello from the Windows runner
         shell: powershell

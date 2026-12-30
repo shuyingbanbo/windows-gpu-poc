@@ -21,6 +21,7 @@ ARG GIT_VERSION=2.56.1.2
 ARG GIT_SHA256=e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28
 
 COPY install-runner.ps1 C:\install-runner.ps1
+# hadolint ignore=SC1001
 RUN powershell -NoProfile -ExecutionPolicy Bypass -File C:\install-runner.ps1 && del C:\install-runner.ps1
 
 ENV PATH="C:\git\cmd;${PATH}"

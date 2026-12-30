@@ -39,6 +39,7 @@ jobs:
     runs-on: d-mt-w-x86-4-16-t4
     steps:
       - name: Hello from the Windows runner
+        shell: powershell
         run: |
           Write-Output "runner: $env:RUNNER_NAME"
           hostname

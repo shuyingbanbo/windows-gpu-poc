@@ -34,3 +34,12 @@ jobs:
           # from the pre-baked AMI (~8m) + image pull (~4m) before the job runs.
           kubectl wait --for=condition=complete job/windows-cuda-smoke-test --timeout=900s
           kubectl logs job/windows-cuda-smoke-test | tee /dev/stderr | grep -q "Result = PASS"
+
+  windows-runner-smoke:
+    runs-on: d-mt-w-x86-4-16-t4
+    steps:
+      - name: Hello from the Windows runner
+        run: |
+          Write-Output "runner: $env:RUNNER_NAME"
+          hostname
+          git --version

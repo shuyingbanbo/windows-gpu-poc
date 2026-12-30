@@ -24,7 +24,7 @@ COPY install-runner.ps1 C:\install-runner.ps1
 # hadolint ignore=SC1001
 RUN powershell -NoProfile -ExecutionPolicy Bypass -File C:\install-runner.ps1 && del C:\install-runner.ps1
 
-ENV PATH="C:\git\cmd;${PATH}"
+ENV PATH="C:\git\cmd;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\"
 
 # The runner's auto-updater is off — the image is the unit of update.
 # Windows has no container mode / runner-container-hooks: jobs run directly in
